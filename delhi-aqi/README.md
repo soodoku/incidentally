@@ -17,6 +17,12 @@ A simple forecast gives **193.4 for AQI** and **94.2 µg/m³ for PM2.5**. It kee
 
 The case for a drop in AQI is stronger than the case for a return to 185.1. Using December 6–31 from each of the eight years 2018–2025 gives eight possible annual means, all between 189.8 and 194.2. To reach 185.1, the last 26 days would have to average about 240. Even the cleanest of those eight Decembers averaged 305 over those dates. [Daily AQI](data/daily.csv) · [Daily PM2.5](data/pm25-daily.csv)
 
+## Water spraying near air monitors
+
+On October 26, 2025, *The Indian Express* saw water tankers circle the Anand Vihar bus terminal near its air monitor. At R.K. Puram, sprinklers passed the road outside the school that houses the monitor every 15 to 20 minutes. The next day, *The Tribune* also saw spraying close to the Anand Vihar equipment. Municipal Corporation of Delhi officials described the spraying as routine dust control and denied the opposition’s allegation that crews were trying to lower the readings. [The Indian Express, October 27](https://indianexpress.com/article/cities/delhi/sprinklers-continue-rounds-at-monitoring-stations-amid-row-over-air-pollution-in-delhi-10328796/lite/) · [The Tribune, October 28](https://www.tribuneindia.com/news/delhi/delhis-aqi-row-at-anand-vihar-water-sprinklers-circle-air-quality-monitors/)
+
+Wetting a road can temporarily settle dust near a monitor even while people a few streets away breathe dustier air. How much the spraying changed Delhi’s annual AQI or PM2.5 average remains unknown.
+
 ## Fine Particles in Delhi’s Air
 
 Delhi’s monitor average for fine particles (PM2.5) was **114.9 µg/m³ in 2018**, **94.1 in 2020**, and **96.5 in 2025**. These are micrograms of particles per cubic meter of air. Fine particles can penetrate deep into the lungs. Tracking their concentration lets us follow the same pollutant even when ozone or another pollutant sets the AQI. [WHO on the health effects of air pollution](https://www.who.int/news/item/25-06-2024-what-are-health-consequences-of-air-pollution-on-populations)
