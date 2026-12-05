@@ -8,9 +8,9 @@ Delhi’s mean daily Air Quality Index (AQI) fell from 256 in 2016 to 185 in 202
 
 Delhi’s monitor average for fine particles (PM2.5) was **114.9 µg/m³ in 2018**, **94.1 in 2020**, and **96.5 in 2025**. These are micrograms of particles per cubic meter of air. Fine particles can penetrate deep into the lungs. Tracking their concentration lets us follow the same pollutant even when ozone or another pollutant sets the AQI. [WHO on the health effects of air pollution](https://www.who.int/news/item/25-06-2024-what-are-health-consequences-of-air-pollution-on-populations)
 
-![Annual mean PM2.5 in Delhi and the number of stations contributing. Early years have fewer monitors and more missing days.](pm25-annual.png)
+![Delhi’s annual mean PM2.5 in complete years, from 111.6 µg/m³ in 2017 to 96.5 in 2025, with a low of 94.1 in 2020.](pm25-mean-trend.png)
 
-The daily series covers **6,073 dates from January 3, 2009 through November 8, 2026**. A typical reporting day had one qualifying station in 2009 and 37 in 2025. The early readings tell us about the air at those monitors. The series covers every calendar day from 2017 through 2025. [Daily concentrations and station counts](data/pm25-daily.csv) · [Annual means and coverage](data/pm25-annual.csv)
+The daily series covers **6,073 dates from January 3, 2009 through November 8, 2026**. A typical reporting day had one qualifying station in 2009 and 37 in 2025. The early readings tell us about the air at those monitors. The series covers every calendar day from 2017 through 2025. [Daily concentrations and station counts](data/pm25-daily.csv) · [Annual means and coverage](data/pm25-annual.csv) · [Chart including partial years and monitor counts](pm25-annual.png)
 
 | Date | Mean PM2.5 (µg/m³) | Qualifying PM2.5 stations | Published city AQI |
 |---|---:|---:|---:|
@@ -67,7 +67,7 @@ The rounded means for 2018–2025 match all eight annual figures published by In
 
 ## Reproduce the Charts
 
-From this folder, run the analysis on the included daily CSV. The AQI script writes the annual AQI table and two charts. The PM2.5 script writes the annual concentration table and its chart. The command uses uv to install Matplotlib.
+From this folder, run the analysis on the included daily CSV. The AQI script writes the annual AQI table and two charts. The PM2.5 script writes the annual concentration table and both PM2.5 charts. The command uses uv to install Matplotlib.
 
 ```sh
 uv run analyze.py
