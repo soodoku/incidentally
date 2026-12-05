@@ -2,14 +2,14 @@
 # requires-python = ">=3.10"
 # dependencies = ["matplotlib==3.10.8"]
 # ///
-"""Average the reported daily AQI by calendar year and draw the chart."""
+"""Plot annual mean AQI and the distribution of daily readings in 2021."""
 
 import calendar
 import csv
 from datetime import date
 from itertools import groupby
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 import matplotlib
 
@@ -21,7 +21,7 @@ INK = "#173e42"
 MUTED = "#505f61"
 
 
-def annual_means():
+def read_daily():
     with (HERE / "data" / "daily.csv").open() as f:
         readings = sorted(
             (date.fromisoformat(r["date"]), int(r["aqi"]))
@@ -31,6 +31,10 @@ def annual_means():
     if len(dates) != len(set(dates)) or not readings:
         raise ValueError("Expected one row per observed day")
 
+    return readings
+
+
+def annual_means(readings):
     years = []
     for year, group in groupby(readings, key=lambda r: r[0].year):
         days = list(group)
@@ -123,10 +127,70 @@ def draw(years):
     plt.close(fig)
 
 
+def draw_distribution(values):
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    fig.subplots_adjust(left=0.09, right=0.97, top=0.77, bottom=0.22)
+    fig.text(
+        0.09, 0.89, "Delhi’s daily air quality in 2021", color=INK, fontsize=22
+    )
+    fig.text(
+        0.09,
+        0.82,
+        f"{len(values)} days · Each bar spans 25 AQI points",
+        color=MUTED,
+    )
+    ax.hist(
+        values,
+        bins=range(0, 501, 25),
+        color="#72999a",
+        edgecolor="white",
+        linewidth=1,
+    )
+    for label, value, color, style, align, offset in (
+        ("Median", median(values), INK, "-", "right", -5),
+        ("Mean", mean(values), "#8d4225", "--", "left", 5),
+    ):
+        ax.axvline(value, color=color, linestyle=style, linewidth=1.6)
+        ax.annotate(
+            f"{label} {value:.1f}".removesuffix(".0"),
+            xy=(value, 0.95),
+            xycoords=("data", "axes fraction"),
+            xytext=(offset, 0),
+            textcoords="offset points",
+            ha=align,
+            va="top",
+            color=color,
+            fontsize=11,
+        )
+    ax.set(
+        xlim=(0, 500),
+        xticks=range(0, 501, 50),
+        xlabel="Daily Air Quality Index",
+        ylabel="Number of days",
+    )
+    ax.margins(y=0.14)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#dde3e1", linewidth=0.8)
+    ax.spines[:].set_visible(False)
+    ax.tick_params(axis="both", length=0, labelcolor=MUTED)
+    fig.text(
+        0.09,
+        0.045,
+        "Source: Central Pollution Control Board daily bulletins, "
+        "via UrbanEmissions.",
+        color=MUTED,
+        fontsize=9,
+    )
+    fig.savefig(HERE / "daily-aqi-2021.png", dpi=160, facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    summary = annual_means()
+    readings = read_daily()
+    summary = annual_means(readings)
     with (HERE / "data" / "annual.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=summary[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(summary)
     draw(summary)
+    draw_distribution([aqi for day, aqi in readings if day.year == 2021])
