@@ -4,6 +4,19 @@ Delhi’s mean daily Air Quality Index (AQI) fell from 256 in 2016 to 185 in 202
 
 ![Mean daily AQI in Delhi by year. Open circles mark the partial years 2015 and 2026.](annual-aqi.png)
 
+## Forecast for 2026, recorded December 5
+
+I expect Delhi’s annual mean AQI to fall from 200.8 in 2025 to somewhere near the 2020 lockdown year’s 185.1.
+
+A simple forecast gives **193.4 for AQI** and **94.2 µg/m³ for PM2.5**. It keeps each observed 2026 reading and fills each missing day with the value from the same date in 2025. As of December 5, the AQI series covered 339 days. The PM2.5 series covered 307 days, with the last reading on November 8.
+
+| Annual mean | 2020 actual | 2025 actual | 2026 if missing days repeat 2025 |
+|---|---:|---:|---:|
+| Delhi AQI | 185.1 | 200.8 | 193.4 |
+| PM2.5 (µg/m³) | 94.1 | 96.5 | 94.2 |
+
+The case for a drop in AQI is stronger than the case for a return to 185.1. Using December 6–31 from each of the eight years 2018–2025 gives eight possible annual means, all between 189.8 and 194.2. To reach 185.1, the last 26 days would have to average about 240. Even the cleanest of those eight Decembers averaged 305 over those dates. [Daily AQI](data/daily.csv) · [Daily PM2.5](data/pm25-daily.csv)
+
 ## Fine Particles in Delhi’s Air
 
 Delhi’s monitor average for fine particles (PM2.5) was **114.9 µg/m³ in 2018**, **94.1 in 2020**, and **96.5 in 2025**. These are micrograms of particles per cubic meter of air. Fine particles can penetrate deep into the lungs. Tracking their concentration lets us follow the same pollutant even when ozone or another pollutant sets the AQI. [WHO on the health effects of air pollution](https://www.who.int/news/item/25-06-2024-what-are-health-consequences-of-air-pollution-on-populations)
