@@ -4,15 +4,60 @@ Delhi’s mean daily Air Quality Index (AQI) fell from 256 in 2016 to 185 in 202
 
 ![Mean daily AQI in Delhi by year. Open circles mark the partial years 2015 and 2026.](annual-aqi.png)
 
+## Fine Particles in Delhi’s Air
+
+Delhi’s monitor average for fine particles (PM2.5) was **114.9 µg/m³ in 2018**, **94.1 in 2020**, and **96.5 in 2025**. These are micrograms of particles per cubic meter of air. Fine particles can penetrate deep into the lungs. Tracking their concentration lets us follow the same pollutant even when ozone or another pollutant sets the AQI. [WHO on the health effects of air pollution](https://www.who.int/news/item/25-06-2024-what-are-health-consequences-of-air-pollution-on-populations)
+
+![Annual mean PM2.5 in Delhi and the number of stations contributing. Early years have fewer monitors and more missing days.](pm25-annual.png)
+
+The daily series covers **6,073 dates from January 3, 2009 through November 8, 2026**. A typical reporting day had one qualifying station in 2009 and 37 in 2025. The early readings tell us about the air at those monitors. The series covers every calendar day from 2017 through 2025. [Daily concentrations and station counts](data/pm25-daily.csv) · [Annual means and coverage](data/pm25-annual.csv)
+
+| Date | Mean PM2.5 (µg/m³) | Qualifying PM2.5 stations | Published city AQI |
+|---|---:|---:|---:|
+| January 28, 2022 | 103.4 | 37 | 215 |
+| February 28, 2022 | 47.2 | 36 | 107 |
+
+The PM2.5 series uses CPCB monitor readings from the **India Air Quality Database, XKDR Forum** (CC BY 4.0, November 24, 2026 export). I used stations listed under Delhi and local calendar days, midnight to midnight Indian Standard Time. A station qualifies for a day if it has at least 18 hourly readings out of 24 and none are negative. Each qualifying station gets equal weight in the daily mean. Each observed day gets equal weight in its year. The AQI bulletin ends its day at 4 p.m. and applies its own reporting rules, so its station count can differ. [XKDR database and license](https://github.com/xKDR/Air-Quality-Database) · [API documentation](https://github.com/xKDR/Air-Quality-Database/blob/main/docs/PUBLIC_API.md)
+
+As a check, the government reported PM2.5 averages of 94 µg/m³ for 2020 and 104 for 2024. The daily monitor series gives 94.1 and 104.3. In 2018 the government reported 113 and this series gives 114.9. The government’s 2025 release marks its particulate-matter figures as covering the period through December 29. [Government comparison](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210305)
+
 ## A Year of Daily Readings
 
 In 2021, the most common 25-point interval was 75–99, with 42 days. At the other end of the distribution, 24 days exceeded 400. All 24 fell in January, November, or December. The high readings pulled the mean to 208.6, almost 27 points above the median of 182. [Daily readings](data/daily.csv)
 
 ![Distribution of all 365 daily AQI readings in 2021. The median is 182 and the mean is 208.6.](daily-aqi-2021.png)
 
+## What a Daily AQI of 215 Means
+
+Delhi’s AQI is an average across stations. At each station, India’s Central Pollution Control Board (CPCB) gives each pollutant a score on a common scale. The highest score sets that station’s AQI. Delhi then averages the AQIs of the stations that reported. On January 28, 2022, the 4 p.m. bulletin gave Delhi an AQI of **215** (“Poor”) from **35 reporting stations** for the preceding 24 hours. [CPCB calculation note](methodology/how-aqi-is-calculated.pdf) · [January 28 bulletin, p. 4, row 43](methodology/aqi-bulletin-2022-01-28.pdf#page=4) · [Delhi government FAQ](https://aqi.delhi.gov.in/faq)
+
+Consider two hypothetical stations. Fine particles (PM2.5) drive the score at one, ozone at the other. The entries below are pollutant scores in index points.
+
+| Station | Fine particles | Ozone | Nitrogen dioxide | Station AQI |
+|---|---:|---:|---:|---:|
+| A | 300 | 100 | 50 | 300 |
+| B | 100 | 300 | 50 | 300 |
+
+The city reports **300**, the average of the two station AQIs. Averaging each pollutant across stations first would give 200 for fine particles, 200 for ozone, and 50 for nitrogen dioxide. Even the highest of those averages is only **200**. The daily CSV lists prominent pollutants for Delhi. To tell which pollutant drove each neighborhood’s score, you would need the station records.
+
+The order of the calculation also matters over time. CPCB’s written method averages concentrations over 24 hours for most pollutants and eight hours for ozone and carbon monoxide, then converts each average to a score. An independent reconstruction found that published figures more closely tracked scoring the hourly concentrations first and then averaging those scores. The charts here use the figures CPCB published. [CPCB calculation note, item 1](methodology/how-aqi-is-calculated.pdf) · [Reconstruction from hourly readings](https://www.hawakahisab.in/reports/special/CPCB_Formula_Investigation_Public)
+
+## Do Other Countries Calculate AQI the Same Way?
+
+Choosing the worst pollutant is common. What varies is how an index combines pollutants, places, and hours.
+
+| Index | How the published figure is determined |
+|---|---|
+| Delhi daily AQI | The highest pollutant score sets each station’s AQI. The 4 p.m. city figure averages the reporting stations. [Delhi government FAQ](https://aqi.delhi.gov.in/faq) |
+| U.S. daily AQI | For each pollutant, the agency takes the highest eligible monitor concentration in the reporting area over that pollutant’s prescribed time window. The highest resulting pollutant score sets the area’s AQI. A single hotspot can therefore set the area’s score. [U.S. reporting rule, §3.4](methodology/us-daily-aqi.pdf) |
+| European Air Quality Index | Each station or map grid cell gets an hourly category based on the worst band reached by any of five pollutants. The map shows where those conditions occurred. [European Environment Agency methodology](https://airindex.eea.europa.eu/AQI/) |
+| Canadian Air Quality Health Index | The usual formula combines estimated health risks from fine particles, ozone, and nitrogen dioxide on a 1–10+ scale. Most communities average selected local stations. Wildfire smoke can trigger an hourly fine-particle rule. [Environment and Climate Change Canada methodology](https://www.canada.ca/en/environment-climate-change/services/air-quality-health-index/about.html) |
+
+A high reading at one station can raise a city average while leaving it far below the hotspot’s score. For a comparison of fine-particle pollution across countries, a more direct measure is PM2.5 concentration in the same units over the same time window. [Archived methodology documents and original sources](methodology/)
+
 ## What Goes Into a Year
 
-India’s Central Pollution Control Board publishes a citywide score for Delhi at 4 p.m. each day, covering the previous 24 hours. Each reported day gets the same weight in the annual mean. It averages index points, which can reflect different pollutants on different days. [First Delhi bulletin](https://oldwebsite.cpcb.gov.in/upload/Downloads/AQI_Bulletin_20150501.pdf)
+Each day with a reported city AQI gets the same weight in the annual mean.
 
 The series has 4,213 daily readings from May 1, 2015 through December 5, 2026. Both endpoints leave out part of the seasonal cycle. The archive lacks a Delhi score on 24 dates, all before 2018. On May 14, 2015, for example, the board reported a data center problem and gave no score for Delhi. The annual file records the number of reporting days alongside the number of days in the calendar year. [May 14 bulletin](https://oldwebsite.cpcb.gov.in/upload/Downloads/AQI_Bulletin_20150514.pdf) · [Annual means and coverage](data/annual.csv)
 
@@ -22,10 +67,11 @@ The rounded means for 2018–2025 match all eight annual figures published by In
 
 ## Reproduce the Charts
 
-From this folder, run the analysis on the included daily CSV. The script writes the annual CSV and both charts. The command uses uv to install Matplotlib.
+From this folder, run the analysis on the included daily CSV. The AQI script writes the annual AQI table and two charts. The PM2.5 script writes the annual concentration table and its chart. The command uses uv to install Matplotlib.
 
 ```sh
 uv run analyze.py
+uv run analyze_pm25.py
 ```
 
 To collect the daily data again, run the commands below. Collection requires Python 3.10 or later, curl, and Poppler’s `pdftotext`. Downloads go into `.cache/`. The collector uses fixed archive revisions and defaults to December 5, 2026. To include later bulletins, pass `--through YYYY-MM-DD` to the collector.
@@ -33,4 +79,11 @@ To collect the daily data again, run the commands below. Collection requires Pyt
 ```sh
 python3 collect.py
 uv run analyze.py
+```
+
+To refresh the PM2.5 data, run the two commands below from this folder. The collector uses the public demo key in XKDR’s quickstart and checks every quarterly response for truncation. The query ends December 5, 2026. The last qualifying Delhi measurements in the archived results are from November 8.
+
+```sh
+python3 collect_pm25.py
+uv run analyze_pm25.py
 ```
