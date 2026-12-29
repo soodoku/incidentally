@@ -2,7 +2,7 @@
 
 Delhi’s mean daily Air Quality Index (AQI) fell from 256 in 2016 to 185 in 2020, rose to 209 in 2021, and stood at 201 in 2025. Higher scores mean worse air. The network measuring Delhi’s air also changed. On days with a station count, the median rose from five reporting stations in 2016 to 37 in 2025.
 
-![Mean daily AQI in Delhi by year. Open circles mark the partial years 2015 and 2026.](annual-aqi.png)
+![Mean daily AQI in Delhi by year. Open circles mark the truncated years 2015 and 2026. The series also has 24 missing days within its date range.](annual-aqi.png)
 
 ## Forecast for 2026, recorded December 5
 
@@ -42,7 +42,7 @@ As a check, the government reported PM2.5 averages of 94 µg/m³ for 2020 and 10
 
 ## A Year of Daily Readings
 
-In 2021, the most common 25-point interval was 75–99, with 42 days. At the other end of the distribution, 24 days exceeded 400. All 24 fell in January, November, or December. The high readings pulled the mean to 208.6, almost 27 points above the median of 182. [Daily readings](data/daily.csv)
+In 2021, the most common 25-point interval was 75–99, with 42 days. At the other end of the distribution, 24 days exceeded 400. All 24 fell in January, November, or December. The bar starting at 400 also includes one day that scored exactly 400. The high readings pulled the mean to 208.6, almost 27 points above the median of 182. [Daily readings](data/daily.csv)
 
 ![Distribution of all 365 daily AQI readings in 2021. The median is 182 and the mean is 208.6.](daily-aqi-2021.png)
 
@@ -78,7 +78,7 @@ A high reading at one station can raise a city average while leaving it far belo
 
 Each day with a reported city AQI gets the same weight in the annual mean.
 
-The series has 4,213 daily readings from May 1, 2015 through December 5, 2026. Both endpoints leave out part of the seasonal cycle. The archive lacks a Delhi score on 24 dates, all before 2018. On May 14, 2015, for example, the board reported a data center problem and gave no score for Delhi. The annual file records the number of reporting days alongside the number of days in the calendar year. [May 14 bulletin](https://oldwebsite.cpcb.gov.in/upload/Downloads/AQI_Bulletin_20150514.pdf) · [Annual means and coverage](data/annual.csv)
+The series has 4,213 daily readings from May 1, 2015 through December 5, 2026. Both endpoints leave out part of the seasonal cycle. Within that span, the archive lacks a Delhi score on 10 dates in 2015, 12 in 2016 and two in 2017. On May 14, 2015, for example, the board reported a data center problem and gave no score for Delhi. The annual file records the number of reporting days alongside the number of days in the calendar year. [May 14 bulletin](https://oldwebsite.cpcb.gov.in/upload/Downloads/AQI_Bulletin_20150514.pdf) · [Annual means and coverage](data/annual.csv)
 
 The daily file includes the date, Indian AQI, the board’s air quality category, the prominent pollutants, the number of reporting stations where available, and the source. UrbanEmissions transcribed the 2015–2025 bulletins. JanVayu supplies the January–November 2026 readings. The December 1–5, 2026 readings come directly from the board’s PDFs. A separate Delhi report supplies January 1, 2025, which the national archive skips. [Daily data](data/daily.csv) · [UrbanEmissions archive](https://github.com/urbanemissionsinfo/AQI_bulletins) · [JanVayu archive](https://github.com/JanVayu/JanVayu/blob/6ecd610fcddd21fc0f1e46ce18514694ef5ed5e8/data/bulletin-explorer/delhi.json) · [January 1 report](https://oldwebsite.cpcb.gov.in/uploads/AQM/AQ-NCR-01012025.pdf) · [December 5 bulletin](https://oldwebsite.cpcb.gov.in/upload/Downloads/AQI_Bulletin_20261205.pdf)
 
