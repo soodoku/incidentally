@@ -108,11 +108,21 @@ def draw(years):
     ax.set_axisbelow(True)
     ax.grid(axis="y", color="#dde3e1", linewidth=0.8)
     ax.spines[:].set_visible(False)
-    if notes:
+    gaps = (last - first).days + 1 - sum(r["days_reported"] for r in years)
+    if notes or gaps:
+        label = ""
+        if notes:
+            label = (
+                "Open circles mark truncated years. "
+                + " and ".join(notes)
+                + "."
+            )
+        if gaps:
+            label += f" Missing days within the series: {gaps}."
         fig.text(
             0.078,
             0.112,
-            "Open circles mark partial years. " + " and ".join(notes) + ".",
+            label.strip(),
             color=MUTED,
             fontsize=10,
         )
